@@ -1,19 +1,15 @@
-import { ArrowLeft, ArrowRight, Camera, ChevronRight, Info, LockKeyhole, Megaphone, BookOpen, Volleyball } from 'lucide-react'
+import { ArrowLeft, Camera, ChevronRight, Info, LockKeyhole, BookOpen, Volleyball } from 'lucide-react'
 import { clubs, news } from './data'
 
 export function SampleNotice({ children }: { children: string }) {
   return <p className="sample-note"><Info size={16} />{children}</p>
 }
 
-export function NewsList({ preview = false }: { preview?: boolean }) {
-  return <section aria-labelledby={preview ? "news-title" : undefined} aria-label={preview ? undefined : "ニュース一覧"}>
-    {preview && <div className="section-heading">
-      <h2 className="section-title" id="news-title"><Megaphone size={20} />大学のニュース</h2>
-      <span className="sample-tag">サンプル</span>
-    </div>}
+function NewsList({ limit = news.length }: { limit?: number }) {
+  return <section aria-label="ニュース一覧">
     <div className="panel">
       <ul className="news-list">
-        {news.map(item => <li key={item.id}>
+        {news.slice(0, limit).map(item => <li key={item.id}>
           <a href={`#news/${item.id}`}>
             <span>
               <span className="news-meta"><time dateTime={item.date}>{item.date.replaceAll('-', '.')}</time><span className="category">{item.category}</span></span>
@@ -23,8 +19,15 @@ export function NewsList({ preview = false }: { preview?: boolean }) {
           </a>
         </li>)}
       </ul>
-      {preview && <a className="panel-footer" href="#news">ニュース一覧へ <ArrowRight size={16} /></a>}
     </div>
+  </section>
+}
+
+export function HomeNews() {
+  return <section className="home-news" aria-labelledby="home-news-title">
+    <h2 className="home-section-heading" id="home-news-title">ニュース</h2>
+    <SampleNotice>掲載しているニュースは架空のサンプルです。</SampleNotice>
+    <NewsList limit={3} />
   </section>
 }
 
@@ -32,14 +35,14 @@ export function NewsPage({ id }: { id: string | undefined }) {
   const item = news.find(article => article.id === id)
 
   if (!item) return <>
-    <PageHeading title="大学のニュース" />
+    <PageHeading title="ニュース" />
     <SampleNotice>掲載しているニュースは架空のサンプルです。</SampleNotice>
     {id && <p>指定されたニュースが見つかりませんでした。</p>}
     <NewsList />
   </>
 
   return <>
-    <a className="back-link" href="#news"><ArrowLeft size={17} />ニュース一覧</a>
+    <a className="back-link" href="#home"><ArrowLeft size={17} />ホームへ戻る</a>
     <article className="panel detail">
       <div className="news-meta"><time dateTime={item.date}>{item.date.replaceAll('-', '.')}</time><span className="category">{item.category}</span></div>
       <h1>{item.title}</h1>
@@ -59,7 +62,7 @@ export function ClubsPage() {
       {clubs.map((club, index) => {
         const Icon = clubIcons[index]
         return <article className="panel club" key={club.id}>
-          <div className={`club-visual ${club.color}`}><Icon size={42} strokeWidth={1.4} /></div>
+          <div className="club-visual"><Icon size={42} strokeWidth={1.4} /></div>
           <div className="club-copy">
             <div className="news-meta"><span className="category">{club.category}</span><span>{club.schedule}</span></div>
             <h2>{club.name}</h2>
@@ -75,7 +78,7 @@ export function SettingsPage() {
   return <>
     <PageHeading title="設定" />
     <section className="panel settings-card">
-      <span className="service-icon mint"><LockKeyhole size={22} /></span>
+      <span className="settings-icon"><LockKeyhole size={22} /></span>
       <div>
         <h2>学生アカウント連携</h2>
         <p>このデモでは学生アカウントを連携できません。</p>

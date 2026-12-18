@@ -1,26 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, CalendarDays, FlaskConical, House, Landmark, Megaphone, Settings, UsersRound } from 'lucide-react'
-import { ClubsPage, NewsList, NewsPage, SettingsPage } from './CampusLife'
-import { QuickLinks, Services } from './Services'
+import { ClubsPage, HomeNews, NewsPage, SettingsPage } from './CampusLife'
+import { Services } from './Services'
 
 const pages = [
-  { id: 'home', label: 'ホーム', icon: House },
-  { id: 'news', label: 'ニュース', icon: Megaphone },
-  { id: 'clubs', label: 'サークル', icon: UsersRound },
-  { id: 'settings', label: '設定', icon: Settings },
+  { id: 'home', label: 'ホーム' },
+  { id: 'news', label: 'ニュース' },
+  { id: 'clubs', label: 'サークル' },
+  { id: 'settings', label: '設定' },
 ] as const
 
-function dateLabel() {
-  return new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', month: 'long', day: 'numeric', weekday: 'short' }).format(new Date())
-}
-
-function DemoBadge() {
-  return <span className="demo"><FlaskConical size={14} aria-hidden="true" />デモ版</span>
-}
+const navigationPages = pages.filter(page => page.id !== 'news')
 
 export default function App() {
   const [route, setRoute] = useState(() => window.location.hash.slice(1))
-  const [query, setQuery] = useState('')
   const main = useRef<HTMLElement>(null)
   const [section, article] = route.split('/')
   const page = pages.find(item => item.id === section) ?? pages[0]
@@ -39,54 +31,32 @@ export default function App() {
     document.title = `${page.label} | トクメモ＋`
   }, [page])
 
-  return <div className="layout">
+  return <>
     <button className="skip-link" type="button" onClick={() => main.current?.focus()}>本文へ移動</button>
-    <aside className="sidebar">
-      <div className="sidebar-header">
-        <a className="brand" href="#home">
-          <span className="brand-icon"><Landmark size={23} /></span>
-          <strong>トクメモ<span className="brand-plus">＋</span></strong>
-        </a>
-        <DemoBadge />
-      </div>
-      <nav aria-label="メインメニュー">
-        {pages.map(item => <a key={item.id} href={`#${item.id}`} aria-current={page.id === item.id ? 'page' : undefined}>
-          <item.icon size={19} /><span>{item.label}</span>
-        </a>)}
-      </nav>
-      <div className="sidebar-bottom">
-        <a href="https://www.tokushima-u.ac.jp/" target="_blank" rel="noopener noreferrer">
-          <Landmark size={17} />徳島大学公式サイト<ArrowUpRight size={14} aria-label="新しいタブで開く" />
-        </a>
-      </div>
-    </aside>
-    <div className="workspace">
-      <header className="topbar">
-        <span className="breadcrumb"><page.icon size={17} />{page.label}</span>
-        <div className="topbar-info">
-          <span className="today"><CalendarDays size={16} />{dateLabel()}</span>
-          <DemoBadge />
+    <header className="site-header">
+      <div className="header-inner">
+        <div className="header-brand">
+          <a className="brand" href="#home">
+            <img src={`${import.meta.env.BASE_URL}tokumemo/logo.png`} width="40" height="40" alt="" />
+            <strong>トクメモ＋</strong>
+          </a>
+          <span className="demo">デモ版</span>
         </div>
-      </header>
-      <main className="content" tabIndex={-1} ref={main}>
-        {page.id === 'home' && <>
-          <section className="hero" aria-labelledby="home-title">
-            <div className="hero-copy">
-              <p className="hero-label">徳島大学</p>
-              <h1 id="home-title">学生ポータル</h1>
-            </div>
-          </section>
-          <QuickLinks />
-          <div className="dashboard-columns">
-            <Services query={query} onQueryChange={setQuery} />
-            <NewsList preview />
-          </div>
-        </>}
-        {page.id === 'news' && <NewsPage id={article} />}
-        {page.id === 'clubs' && <ClubsPage />}
-        {page.id === 'settings' && <SettingsPage />}
-        <footer className="site-footer">トクメモ＋ Web デモ<span>ニュースとサークル情報は架空のサンプルです。</span></footer>
-      </main>
-    </div>
-  </div>
+        <nav className="main-nav" aria-label="メインメニュー">
+          {navigationPages.map(item => <a key={item.id} href={`#${item.id}`} aria-current={page.id === item.id ? 'page' : undefined}>
+            {item.label}
+          </a>)}
+        </nav>
+      </div>
+    </header>
+    <main className="content" tabIndex={-1} ref={main}>
+      {page.id === 'home' && <>
+        <Services />
+        <HomeNews />
+      </>}
+      {page.id === 'news' && <NewsPage id={article} />}
+      {page.id === 'clubs' && <ClubsPage />}
+      {page.id === 'settings' && <SettingsPage />}
+    </main>
+  </>
 }

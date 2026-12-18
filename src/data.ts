@@ -1,26 +1,45 @@
-import { Landmark, Laptop, Mail, CalendarDays, ChartNoAxesColumnIncreasing, History, BookOpen, ClipboardCheck, CalendarClock, Repeat, BookPlus, UserRound, Store, Utensils, Briefcase, GraduationCap, Shield } from 'lucide-react'
+export const directServices = [
+  { name: '教務システム', url: 'https://eweb.edu.tokushima-u.ac.jp/Portal', icon: 'courseManagementHome' },
+  { name: 'manaba', url: 'https://manaba.lms.tokushima-u.ac.jp/ct/home', icon: 'manaba' },
+  { name: 'メール', url: 'https://outlook.office365.com/mail/?realm=tokushima-u.ac.jp', icon: 'mailService' },
+] as const
 
-export const groups = ['直接アクセス', '教務関連', '図書館関連', 'その他'] as const
-export type Group = typeof groups[number]
-
-export const services = [
-  { group: '直接アクセス', name: '教務システム', url: 'https://eweb.edu.tokushima-u.ac.jp/Portal', icon: Landmark, description: '履修登録・成績確認' },
-  { group: '直接アクセス', name: 'manaba', url: 'https://manaba.lms.tokushima-u.ac.jp/ct/home', icon: Laptop, description: '授業資料・課題の提出' },
-  { group: '直接アクセス', name: '大学メール', url: 'https://outlook.office365.com/mail/?realm=tokushima-u.ac.jp', icon: Mail, description: '大学のメールを確認' },
-  { group: '教務関連', name: '時間割', url: 'https://eweb.edu.tokushima-u.ac.jp/Portal/StudentApp/Sp/Schedule/Day.aspx', icon: CalendarDays },
-  { group: '教務関連', name: '今期の成績', url: 'https://eweb.edu.tokushima-u.ac.jp/Portal/StudentApp/Sp/ReferResults/SubDetail/Results_Get_YearTerm.aspx', icon: ChartNoAxesColumnIncreasing },
-  { group: '教務関連', name: 'これまでの成績', url: 'https://eweb.edu.tokushima-u.ac.jp/Portal/StudentApp/ReferResults/Menu.aspx', icon: History },
-  { group: '教務関連', name: 'シラバス', url: 'http://eweb.edu.tokushima-u.ac.jp/Portal/Public/Syllabus/', icon: BookOpen },
-  { group: '教務関連', name: '出欠記録', url: 'https://eweb.edu.tokushima-u.ac.jp/Portal/StudentApp/Attendance/AttendList.aspx', icon: ClipboardCheck },
-  { group: '図書館関連', name: '開館カレンダー', url: 'https://opac.lib.tokushima-u.ac.jp/library/guide-m#block-limedio2-library-calendar', icon: CalendarClock },
-  { group: '図書館関連', name: '貸出期間延長', url: 'https://opac.lib.tokushima-u.ac.jp/opac/user/holding-borrowings', icon: Repeat },
-  { group: '図書館関連', name: '図書購入リクエスト', url: 'https://opac.lib.tokushima-u.ac.jp/opac/user/purchase_requests/new', icon: BookPlus },
-  { group: '図書館関連', name: 'マイページ', url: 'https://opac.lib.tokushima-u.ac.jp/opac/user/top', icon: UserRound },
-  { group: 'その他', name: '生協の営業時間', url: 'https://vsign.jp/tokudai/maruco#parts', icon: Store },
-  { group: 'その他', name: '食堂メニュー', url: 'https://tokudaicoop.jp/food2.html', icon: Utensils },
-  { group: 'その他', name: 'キャリアセンター', url: 'https://www.tokudai-syusyoku.com/index.php', icon: Briefcase },
-  { group: 'その他', name: '学修支援', url: 'https://opac.lib.tokushima-u.ac.jp/library/support/sss', icon: GraduationCap },
-  { group: 'その他', name: '防災情報', url: 'https://www.tokushima-u.ac.jp/rcmode/business/46584.html', icon: Shield },
+export const serviceCategories = [
+  {
+    id: 'academic',
+    name: '講義関連',
+    icon: 'coopCalendar',
+    services: [
+      { name: '時間割', url: 'https://eweb.edu.tokushima-u.ac.jp/Portal/StudentApp/Sp/Schedule/Day.aspx' },
+      { name: '今学期の成績', url: 'https://eweb.edu.tokushima-u.ac.jp/Portal/StudentApp/Sp/ReferResults/SubDetail/Results_Get_YearTerm.aspx' },
+      { name: 'シラバス', url: 'http://eweb.edu.tokushima-u.ac.jp/Portal/Public/Syllabus/' },
+      { name: '出欠記録', url: 'https://eweb.edu.tokushima-u.ac.jp/Portal/StudentApp/Attendance/AttendList.aspx' },
+      { name: 'すべての成績', url: 'https://eweb.edu.tokushima-u.ac.jp/Portal/StudentApp/ReferResults/Menu.aspx' },
+    ],
+  },
+  {
+    id: 'library',
+    name: '図書館関連',
+    icon: 'libraryBookLendingExtension',
+    services: [
+      { name: '図書館 カレンダー', url: 'https://opac.lib.tokushima-u.ac.jp/library/guide-m#block-limedio2-library-calendar' },
+      { name: '貸出図書の期間延長', url: 'https://opac.lib.tokushima-u.ac.jp/opac/user/holding-borrowings' },
+      { name: '本の購入リクエスト', url: 'https://opac.lib.tokushima-u.ac.jp/opac/user/purchase_requests/new' },
+      { name: 'マイページ', url: 'https://opac.lib.tokushima-u.ac.jp/opac/user/top' },
+    ],
+  },
+  {
+    id: 'other',
+    name: 'その他',
+    icon: 'careerCenter',
+    services: [
+      { name: '生協営業時間', url: 'https://vsign.jp/tokudai/maruco#parts' },
+      { name: '食堂メニュー', url: 'https://tokudaicoop.jp/food2.html' },
+      { name: 'キャリア支援室', url: 'https://www.tokudai-syusyoku.com/index.php' },
+      { name: 'SSS学習支援室の時間割', url: 'https://opac.lib.tokushima-u.ac.jp/library/support/sss' },
+      { name: '命を守る防災知識', url: 'https://www.tokushima-u.ac.jp/rcmode/business/46584.html' },
+    ],
+  },
 ] as const
 
 export const news = [
@@ -42,7 +61,7 @@ export const news = [
 ]
 
 export const clubs = [
-  { id: 'photo', name: 'まちかど写真部', category: '文化', schedule: '土曜・月2回', color: 'mint', body: 'キャンパスや徳島の街を歩きながら写真を撮ります。月に一度、集まって写真を見せ合います。スマートフォンで撮影する人も参加できます。' },
-  { id: 'badminton', name: 'ひだまりバドミントン', category: 'スポーツ', schedule: '水曜・放課後', color: 'lavender', body: '準備運動と基礎打ちのあと、ダブルスを中心に練習します。初めての人にはラケットの握り方から教えます。' },
-  { id: 'reading', name: '余白の読書会', category: '文化', schedule: '金曜・月1回', color: 'sand', body: '毎月、メンバーが持ち寄った本から一冊選び、気になった場面や感想を話します。本を読み切れなくても参加できます。' },
+  { id: 'photo', name: 'まちかど写真部', category: '文化', schedule: '土曜・月2回', body: 'キャンパスや徳島の街を歩きながら写真を撮ります。月に一度、集まって写真を見せ合います。スマートフォンで撮影する人も参加できます。' },
+  { id: 'badminton', name: 'ひだまりバドミントン', category: 'スポーツ', schedule: '水曜・放課後', body: '準備運動と基礎打ちのあと、ダブルスを中心に練習します。初めての人にはラケットの握り方から教えます。' },
+  { id: 'reading', name: '余白の読書会', category: '文化', schedule: '金曜・月1回', body: '毎月、メンバーが持ち寄った本から一冊選び、気になった場面や感想を話します。本を読み切れなくても参加できます。' },
 ]
