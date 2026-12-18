@@ -1,19 +1,26 @@
 # トクメモ＋ Web デモ
 
+このリポジトリは、LT「**80点くらいのUIのデザインをつくろう**」で使用するプロジェクトです。AIにUIを作ってもらい、そのデザインを指摘しながら改善していきます。
+
+`main` ブランチには AI が最初に作った UI を、`design-improved` ブランチにはデザインの指摘を反映した UI を収めています。
+
 徳島大学の学生向けポータルのデモです。
 
 ## 導入方法
 
-Windows は PowerShell、macOS はターミナルを開きます。
+Windows は PowerShell で mise をインストールします。
 
-| OS | 初めて入れる | インストール済みの mise を更新する |
-| --- | --- | --- |
-| Windows | `winget install jdx.mise` | `winget upgrade jdx.mise` |
-| macOS（Homebrew） | `brew install mise` | `brew update` のあとに `brew upgrade mise` |
+```powershell
+winget install jdx.mise
+```
 
-パッケージマネージャーに最新版が届いていない場合は、[mise のインストールガイド](https://mise.jdx.dev/installing-mise.html)にある公式インストーラーを使えます。公式インストーラーで導入済みなら、`mise self-update` で更新できます。
+macOS はターミナルで mise をインストールします（Homebrew が必要です）。
 
-ターミナルを開き直し、`mise --version` でインストールを確認します。プロジェクトのフォルダーに移動し、`mise.toml` の内容を読んでから、次を順に実行してください。Windows と macOS でコマンドは共通です。
+```sh
+brew install mise
+```
+
+インストール後、ターミナルを開き直してプロジェクトのフォルダーに移動します。`mise.toml` の内容を確認し、次のコマンドを実行してください。Windows と macOS で共通です。
 
 ```sh
 mise trust
