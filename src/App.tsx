@@ -14,6 +14,10 @@ function dateLabel() {
   return new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', month: 'long', day: 'numeric', weekday: 'short' }).format(new Date())
 }
 
+function DemoBadge() {
+  return <span className="demo"><FlaskConical size={14} aria-hidden="true" />デモ版</span>
+}
+
 export default function App() {
   const [route, setRoute] = useState(() => window.location.hash.slice(1))
   const [query, setQuery] = useState('')
@@ -38,10 +42,13 @@ export default function App() {
   return <div className="layout">
     <button className="skip-link" type="button" onClick={() => main.current?.focus()}>本文へ移動</button>
     <aside className="sidebar">
-      <a className="brand" href="#home">
-        <span className="brand-icon"><Landmark size={23} /></span>
-        <span><strong>トクメモ<span className="brand-plus">＋</span></strong><small>徳島大学 学生ポータル</small></span>
-      </a>
+      <div className="sidebar-header">
+        <a className="brand" href="#home">
+          <span className="brand-icon"><Landmark size={23} /></span>
+          <strong>トクメモ<span className="brand-plus">＋</span></strong>
+        </a>
+        <DemoBadge />
+      </div>
       <nav aria-label="メインメニュー">
         {pages.map(item => <a key={item.id} href={`#${item.id}`} aria-current={page.id === item.id ? 'page' : undefined}>
           <item.icon size={19} /><span>{item.label}</span>
@@ -58,16 +65,15 @@ export default function App() {
         <span className="breadcrumb"><page.icon size={17} />{page.label}</span>
         <div className="topbar-info">
           <span className="today"><CalendarDays size={16} />{dateLabel()}</span>
-          <span className="demo"><FlaskConical size={14} />デモ版</span>
+          <DemoBadge />
         </div>
       </header>
       <main className="content" tabIndex={-1} ref={main}>
         {page.id === 'home' && <>
           <section className="hero" aria-labelledby="home-title">
             <div className="hero-copy">
-              <p className="hero-label"><Landmark size={16} /> 徳島大学 学生ポータル</p>
-              <h1 id="home-title">キャンパスライフの<br />入り口。</h1>
-              <p className="hero-description">授業、図書館、大学からのお知らせを、ひとつの場所に。</p>
+              <p className="hero-label">徳島大学</p>
+              <h1 id="home-title">学生ポータル</h1>
             </div>
           </section>
           <QuickLinks />

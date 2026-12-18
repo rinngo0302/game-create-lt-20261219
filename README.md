@@ -1,30 +1,37 @@
 # トクメモ＋ Web デモ
 
-徳島大学の学生向けポータルのデモです。ホームから大学のサービスを探せます。ニュースとサークル情報には架空のデータを使っています。
+徳島大学の学生向けポータルのデモです。
 
-## ローカルで起動する
+## 導入方法
 
-Node.js 22.12 以上と pnpm 10 を用意してください。このディレクトリで次を実行し、ターミナルに表示された URL をブラウザーで開きます。
+Windows は PowerShell、macOS はターミナルを開きます。
+
+| OS | 初めて入れる | インストール済みの mise を更新する |
+| --- | --- | --- |
+| Windows | `winget install jdx.mise` | `winget upgrade jdx.mise` |
+| macOS（Homebrew） | `brew install mise` | `brew update` のあとに `brew upgrade mise` |
+
+パッケージマネージャーに最新版が届いていない場合は、[mise のインストールガイド](https://mise.jdx.dev/installing-mise.html)にある公式インストーラーを使えます。公式インストーラーで導入済みなら、`mise self-update` で更新できます。
+
+ターミナルを開き直し、`mise --version` でインストールを確認します。プロジェクトのフォルダーに移動し、`mise.toml` の内容を読んでから、次を順に実行してください。Windows と macOS でコマンドは共通です。
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm dev
+mise trust
+mise install
+mise run dev
 ```
 
-## 型をチェックしてビルドする
+`mise install` で Node.js、npm、pnpm と、アプリの依存パッケージが入ります。次回は `mise run dev` で起動できます。終了するときは Ctrl+C を押します。
+
+## アクセス
+
+起動後、ブラウザーで [トクメモ＋を開く（localhost:5173）](http://localhost:5173/)。
+
+## 型チェックとビルド
 
 ```sh
-pnpm check
-pnpm build
+mise run check
+mise run build
 ```
 
-ビルド結果は `dist/` に出力されます。ブラウザーで確認するには `pnpm preview` を実行してください。
-
-## デモを操作する
-
-- 「大学サービス」で分類を選ぶか、サービス名で検索します。リンクは別のタブで開きます。
-- 「ニュース」で記事を選び、本文を確認します。
-- 「サークル」で活動内容を確認します。
-- 「設定」で学生アカウント連携の利用条件を確認します。ログインが必要な場合は、各サービスのリンク先で操作してください。
-
-リンクと画面の動作は [仕様](docs/spec/README.md) をもとに実装しています。ホームのキャンパス画像は生成画像です。
+ビルド結果は `dist/` に出力されます。`mise run preview` でブラウザーから確認できます。

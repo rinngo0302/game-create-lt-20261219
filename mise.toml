@@ -1,0 +1,27 @@
+[tools]
+node = "26.15.1"
+npm = "12.2.3"
+"npm:pnpm" = "12.29.0"
+
+[hooks]
+postinstall = "mise run setup"
+
+[tasks.setup]
+description = "Install project dependencies from the lockfile"
+run = "pnpm install --frozen-lockfile"
+
+[tasks.dev]
+description = "Start the local development server"
+run = "pnpm dev --strictPort"
+
+[tasks.check]
+description = "Check TypeScript types"
+run = "pnpm check"
+
+[tasks.build]
+description = "Check types and build the app"
+run = "pnpm build"
+
+[tasks.preview]
+description = "Serve the built app locally"
+run = "pnpm preview"

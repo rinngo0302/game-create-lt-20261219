@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { ArrowUpRight, BookOpen, GraduationCap, LayoutGrid, Search, Zap } from 'lucide-react'
 import { groups, services, type Group } from './data'
 
@@ -26,6 +26,7 @@ export function QuickLinks() {
 
 export function Services({ query, onQueryChange }: { query: string; onQueryChange: (value: string) => void }) {
   const [group, setGroup] = useState<Group | 'すべて'>('すべて')
+  const search = useRef<HTMLInputElement>(null)
   const keyword = query.trim().normalize('NFKC').toLowerCase()
   const visible = services.filter(service =>
     (group === 'すべて' || service.group === group) &&
@@ -40,7 +41,7 @@ export function Services({ query, onQueryChange }: { query: string; onQueryChang
     <div className="filter-panel">
       <label className="search">
         <Search size={17} />
-        <input aria-label="サービス名で検索" placeholder="サービス名で検索" type="search" value={query} onChange={event => onQueryChange(event.target.value)} />
+        <input ref={search} aria-label="サービス名で検索" placeholder="サービス名で検索" type="search" value={query} onChange={event => onQueryChange(event.target.value)} />
       </label>
       <div className="filters" role="group" aria-label="サービスの分類">
         {(['すべて', ...groups] as const).map(item => (
@@ -50,7 +51,11 @@ export function Services({ query, onQueryChange }: { query: string; onQueryChang
     </div>
     {visible.length === 0 && <div className="panel empty">
       <p>条件に合うサービスが見つかりません。</p>
-      <button className="text-link" type="button" onClick={() => { setGroup('すべて'); onQueryChange('') }}>絞り込みを解除</button>
+      <button className="text-link" type="button" onClick={() => {
+        setGroup('すべて')
+        onQueryChange('')
+        search.current?.focus()
+      }}>絞り込みを解除</button>
     </div>}
     <div className="service-groups">
       {groups.map(item => {
